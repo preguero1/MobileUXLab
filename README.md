@@ -7,14 +7,14 @@ Actividad práctica de HCI (Unidad 10). Es una aplicación web de reproducción 
 ## Estructura
 
 ```
-index.html        Estructura: panel de control, teléfono y panel de aprendizaje
-css/styles.css    Maquetación del laboratorio y estructura común del teléfono
-css/android.css   Tema Material Design 3 (roles de color derivados de --seed)
-css/ios.css       Tema iOS (colores del sistema, Dynamic Island, notch, tab bar)
-js/app.js         Reproductor, audio sintetizado, plataformas, condiciones y teclado
+index.html     Estructura: panel de control, teléfono y panel de aprendizaje
+styles.css     Maquetación del laboratorio y estructura común del teléfono
+android.css    Tema Material Design 3 (roles de color derivados de --seed)
+ios.css        Tema iOS (colores del sistema, Dynamic Island, notch, tab bar)
+app.js         Reproductor, audio sintetizado, plataformas, condiciones y teclado
 ```
 
-No hace falta instalar nada: es HTML5, CSS3 y JavaScript sin librerías.
+Todos los archivos están en la misma carpeta raíz. No hace falta instalar nada: es HTML5, CSS3 y JavaScript sin librerías.
 
 ## Qué incluye
 
@@ -34,7 +34,7 @@ No hace falta instalar nada: es HTML5, CSS3 y JavaScript sin librerías.
 
 ## Retos resueltos
 
-**TODO 1. Colores de Material Design** (`css/android.css`)
+**TODO 1. Colores de Material Design** (`android.css`)
 Todos los roles de color (primary, primary-container, secondary-container, surface…) se calculan con `color-mix()` a partir de un único color semilla:
 
 ```css
@@ -45,7 +45,7 @@ Todos los roles de color (primary, primary-container, secondary-container, surfa
 
 También se puede elegir el color desde el panel **Color · Material You**, con 6 colores predefinidos o uno personalizado. La elección se guarda en el navegador.
 
-**TODO 2. Botón para reiniciar la pista** (`index.html` + `js/app.js`)
+**TODO 2. Botón para reiniciar la pista** (`index.html` + `app.js`)
 Se ha añadido el botón `#restartBtn` a la izquierda de los controles. Pone la pista a 0:00, la reproduce y lo anuncia a los lectores de pantalla. También funciona con la tecla `R`.
 
 ## Publicar en GitHub Pages
