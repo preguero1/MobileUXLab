@@ -1,0 +1,96 @@
+/* =========================================================
+   ANDROID · Material Design 3
+   ---------------------------------------------------------
+   TODO 1 (resuelto): los colores de Android salen de UN solo
+   color semilla (--seed). Cambia ese valor aquí, o elige otro
+   desde el panel "Color · Material You", y todos los roles
+   tonales (primary, container, surface…) se recalculan.
+   ========================================================= */
+[data-platform=android]{
+  --seed:#6750a4;           /* <- cambia aquí el color de marca */
+  --on-seed:#ffffff;
+
+  /* Roles de color M3 derivados de la semilla (tema claro) */
+  --md-primary:var(--seed);
+  --md-on-primary:var(--on-seed);
+  --md-primary-container:color-mix(in oklab,var(--seed) 22%,#ffffff);
+  --md-on-primary-container:color-mix(in oklab,var(--seed) 55%,#000000);
+  --md-secondary-container:color-mix(in oklab,var(--seed) 15%,#f3eff4);
+  --md-surface:color-mix(in oklab,var(--seed) 3%,#fffbfe);
+  --md-surface-container:color-mix(in oklab,var(--seed) 8%,#f6f2f7);
+  --md-surface-high:color-mix(in oklab,var(--seed) 12%,#ece8ee);
+  --md-on-surface:#1d1b20;
+  --md-on-surface-variant:#49454f;
+  --md-outline:#79747e;
+
+  /* Traducción a los tokens genéricos del reproductor */
+  --bg-app:var(--md-surface);
+  --fg:var(--md-on-surface);
+  --muted:var(--md-on-surface-variant);
+  --accent:var(--md-primary);
+  --track:var(--md-secondary-container);
+  --thumb:var(--md-primary);
+
+  --frame:#1b1b1f;--frame-edge:#3a3a40;--frame-r:38px;--bezel:9px;
+  --sa-top:36px;--sa-bottom:22px;
+}
+[data-platform=android].dark{
+  --md-primary:color-mix(in oklab,var(--seed) 42%,#ffffff);
+  --md-on-primary:color-mix(in oklab,var(--seed) 65%,#000000);
+  --md-primary-container:color-mix(in oklab,var(--seed) 62%,#000000);
+  --md-on-primary-container:color-mix(in oklab,var(--seed) 22%,#ffffff);
+  --md-secondary-container:color-mix(in oklab,var(--seed) 28%,#2b2930);
+  --md-surface:color-mix(in oklab,var(--seed) 5%,#141218);
+  --md-surface-container:color-mix(in oklab,var(--seed) 9%,#211f26);
+  --md-surface-high:color-mix(in oklab,var(--seed) 13%,#2b2930);
+  --md-on-surface:#e6e0e9;
+  --md-on-surface-variant:#cac4d0;
+  --md-outline:#938f99;
+}
+
+[data-platform=android] .screen{font-family:Roboto,"Google Sans",system-ui,sans-serif}
+
+/* Cámara perforada (punch-hole) */
+[data-platform=android] .cam{top:12px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #111}
+[data-platform=android] .status{padding:0 20px;font-weight:500;font-size:12.5px}
+
+/* Barra superior: título alineado a la izquierda */
+[data-platform=android] .appbar{padding:10px 16px 6px}
+[data-platform=android] .appbar h2{font-size:1.6em;font-weight:400}
+[data-platform=android] .kicker{color:var(--md-primary);letter-spacing:.08em}
+
+/* Portada: esquinas grandes (shape "extra-large") */
+[data-platform=android] .art{border-radius:28px}
+[data-platform=android] .meta h3{font-weight:500;font-size:1.35em}
+[data-platform=android] .chip{border:1px solid var(--md-outline);border-radius:8px;color:var(--muted);text-transform:none;letter-spacing:.01em;font-size:.75em;padding:4px 10px}
+
+/* Deslizadores M3: pista gruesa y tirador */
+[data-platform=android] input[type=range]{--trk:6px;--th:18px}
+[data-platform=android] input[type=range]:active{--th:22px}
+
+/* Acción principal destacada: botón tonal grande */
+[data-platform=android] .play{width:72px;height:72px;border-radius:24px;background:var(--md-primary-container);color:var(--md-on-primary-container);box-shadow:0 2px 6px -2px rgba(0,0,0,.3)}
+[data-platform=android] .play[aria-pressed=true]{border-radius:36px}
+[data-platform=android] .play svg{width:34px;height:34px}
+[data-platform=android] .ibtn.skip{width:52px;height:52px;background:var(--md-surface-container)}
+[data-platform=android] .ibtn.skip svg{width:26px;height:26px}
+[data-platform=android] .ibtn.side{color:var(--muted)}
+[data-platform=android] .ibtn.side svg{width:21px;height:21px}
+[data-platform=android] .ibtn[aria-pressed=true]{background:var(--md-secondary-container);color:var(--md-on-primary-container)}
+[data-platform=android] .vol{background:var(--md-surface-container);border-radius:16px;padding:6px 12px}
+
+/* Biblioteca: elementos de lista M3 */
+[data-platform=android] .lib button{border-radius:16px}
+[data-platform=android] .lib button:hover,[data-platform=android] .lib [aria-current=true]{background:var(--md-surface-container)}
+[data-platform=android] .lib .thumb{border-radius:12px}
+
+/* Barra de navegación con indicador de selección (píldora) */
+[data-platform=android] .tabbar{background:var(--md-surface-container)}
+[data-platform=android] .tab{padding-top:12px;gap:4px}
+[data-platform=android] .tab .ind{display:grid;place-items:center;width:64px;height:32px;border-radius:16px;transition:background .25s}
+[data-platform=android] .tab[aria-current=page] .ind{background:var(--md-secondary-container);color:var(--md-on-primary-container)}
+[data-platform=android] .tab>span:last-child{font-weight:500;font-size:.78em}
+[data-platform=android] .tab[aria-current=page]>span:last-child{font-weight:700}
+
+/* Barra de gestos */
+[data-platform=android] .homebar{bottom:8px;width:100px;height:4px;background:var(--fg);opacity:.4}

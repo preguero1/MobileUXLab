@@ -1,0 +1,88 @@
+/* =========================================================
+   iOS · Human Interface Guidelines
+   Controles ligeros, contenido protagonista, colores del
+   sistema y tab bar translúcida.
+   ========================================================= */
+[data-platform=ios]{
+  --bg-app:#ffffff;
+  --fg:#000000;
+  --muted:rgba(60,60,67,.62);
+  --sep:rgba(60,60,67,.18);
+  --accent:#fa2d48;              /* systemPink / tono Apple Music */
+  --track:rgba(120,120,128,.2);
+  --thumb:#ffffff;
+  --thumb-sh:0 0.5px 4px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.15);
+  --fill:rgba(120,120,128,.12);
+  --bar:rgba(249,249,249,.82);
+
+  --frame:#1d1d1f;--frame-edge:#4a4a4f;--frame-r:50px;--bezel:11px;
+  --sa-top:54px;--sa-bottom:34px;
+}
+[data-platform=ios].dark{
+  --bg-app:#000000;
+  --fg:#ffffff;
+  --muted:rgba(235,235,245,.62);
+  --sep:rgba(84,84,88,.55);
+  --accent:#ff375f;
+  --track:rgba(120,120,128,.36);
+  --fill:rgba(120,120,128,.24);
+  --bar:rgba(22,22,24,.8);
+}
+/* Notch clásico (iPhone X–13): zona superior algo menor y muesca ancha */
+[data-platform=ios].notch{--sa-top:47px}
+
+[data-platform=ios] .screen{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Helvetica Neue",sans-serif;letter-spacing:-.01em}
+
+/* Dynamic Island */
+[data-platform=ios] .cam{top:21px;width:96px;height:28px;border-radius:20px}
+/* Notch */
+[data-platform=ios].notch .cam{top:11px;width:150px;height:30px;border-radius:0 0 20px 20px}
+[data-platform=ios].notch .cam::before,[data-platform=ios].notch .cam::after{content:"";position:absolute;top:0;width:8px;height:8px;background:radial-gradient(circle at 0 100%,transparent 8px,#050505 8.5px)}
+[data-platform=ios].notch .cam::before{left:-8px}
+[data-platform=ios].notch .cam::after{right:-8px;transform:scaleX(-1)}
+[data-platform=ios] .status{padding:6px 30px 0 34px;font-size:14px}
+[data-platform=ios].notch .status{padding:2px 22px 0 26px}
+
+/* Título grande alineado a la izquierda */
+[data-platform=ios] .appbar{padding:6px 16px 2px}
+[data-platform=ios] .appbar h2{font-size:2em;font-weight:700;letter-spacing:-.025em}
+[data-platform=ios] .kicker{text-transform:none;letter-spacing:0;font-size:.8em;font-weight:500}
+[data-platform=ios] .more{color:var(--accent)}
+[data-platform=ios] .more svg{width:25px;height:25px}
+[data-platform=ios] .view{padding:6px 20px 14px}
+
+/* Portada: esquinas discretas y sombra suave */
+[data-platform=ios] .art{border-radius:12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+[data-platform=ios] .meta h3{font-weight:600;font-size:1.3em}
+[data-platform=ios] .chip{background:var(--fill);color:var(--muted);border-radius:6px}
+
+/* Deslizadores finos tipo UISlider */
+[data-platform=ios] input[type=range]{--trk:4px;--th:22px}
+[data-platform=ios] #seek{--th:12px;--thumb:var(--fg);--thumb-sh:none}
+[data-platform=ios] #seek:active{--th:18px}
+[data-platform=ios] .times{font-size:.72em}
+
+/* Controles ligeros: glifos sin fondo */
+[data-platform=ios] .play{width:66px;height:66px;border-radius:50%;background:transparent;color:var(--fg)}
+[data-platform=ios] .play svg{width:44px;height:44px}
+[data-platform=ios] .ibtn.skip svg{width:32px;height:32px}
+[data-platform=ios] .ibtn.side{color:var(--muted)}
+[data-platform=ios] .ibtn.side svg{width:21px;height:21px}
+[data-platform=ios] .ibtn[aria-pressed=true]{color:var(--accent);background:var(--fill);border-radius:10px}
+[data-platform=ios] .vol svg{width:16px;height:16px}
+
+/* Biblioteca: lista agrupada con separadores */
+[data-platform=ios] .lib{gap:0}
+[data-platform=ios] .lib li+li button{border-top:.5px solid var(--sep)}
+[data-platform=ios] .lib button{padding:8px 0}
+[data-platform=ios] .lib .thumb{border-radius:6px}
+
+/* Tab bar translúcida */
+[data-platform=ios] .tabbar{background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-top:.5px solid var(--sep)}
+[data-platform=ios] .tab{padding-top:7px;gap:2px}
+[data-platform=ios] .tab svg{width:25px;height:25px}
+[data-platform=ios] .tab>span:last-child{font-size:.7em;font-weight:500}
+[data-platform=ios] .tab[aria-current=page]{color:var(--accent)}
+
+/* Indicador de inicio */
+[data-platform=ios] .homebar{bottom:8px;width:120px;height:5px;background:var(--fg)}

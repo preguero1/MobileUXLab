@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile UX Lab · HCI</title>
+<meta name="claude:search" content="Laboratorio interactivo que compara Material Design 3 de Android con las Human Interface Guidelines de iOS usando un reproductor de música web. Se cambia de plataforma mientras suena una pista, se activan modo oscuro, texto ampliado, Safe Areas, movimiento reducido y notch, y se personaliza el color de Material. Parecido a un simulador de interfaz móvil para clases de HCI y UX.">
+<meta name="theme-color" content="#f3f5fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/android.css">
+<link rel="stylesheet" href="css/ios.css">
+</head>
+<body>
+
+<!-- Iconos compartidos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.8l-10-6.4C8.9 4.3 8 4.8 8 5.6Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.3"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><rect x="5" y="5.5" width="2.4" height="13" rx="1.1"/><path d="M19 6.6v10.8c0 .8-.9 1.3-1.6.8L9.6 13a1.2 1.2 0 0 1 0-2l7.8-5.2c.7-.5 1.6 0 1.6.8Z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><rect x="16.6" y="5.5" width="2.4" height="13" rx="1.1"/><path d="M5 6.6v10.8c0 .8.9 1.3 1.6.8l7.8-5.2a1.2 1.2 0 0 0 0-2L6.6 5.8C5.9 5.3 5 5.8 5 6.6Z"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M17 3.5 20 6.5l-3 3M4 11.5v-1a4 4 0 0 1 4-4h12M7 20.5l-3-3 3-3M20 12.5v1a4 4 0 0 1-4 4H4"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.2h3.3L12 5.3c.6-.5 1.5 0 1.5.8v11.8c0 .8-.9 1.3-1.5.8l-4.7-3.9H4a1 1 0 0 1-1-1V10.2a1 1 0 0 1 1-1Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17.5V6.3c0-.5.3-.9.8-1l8.5-2c.6-.1 1.2.3 1.2 1V15.5a3 3 0 1 1-2-2.8V8.1l-6.5 1.6v8a3 3 0 1 1-2-2.8Z" transform="translate(-1 1)"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="2.2" rx="1.1"/><rect x="3" y="10.9" width="13" height="2.2" rx="1.1"/><rect x="3" y="16.8" width="9" height="2.2" rx="1.1"/><path d="M18.5 9.5v6.3a2.2 2.2 0 1 1-1.6-2.1V8.2c0-.4.3-.7.7-.7h2.9v2h-2Z"/></symbol>
+  <symbol id="i-more-v" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18.5" r="2"/></symbol>
+  <symbol id="i-more-h" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="16.5" cy="12" r="1.5"/></symbol>
+</svg>
+
+<header class="top band">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">UX</span>
+    <div><p class="eyebrow">HCI · Unidad 10</p><h1>Mobile UX Lab</h1></div>
+  </div>
+  <p class="pill">Práctica · 15 min</p>
+</header>
+
+<main class="lab">
+
+  <!-- ===== Escenario: el teléfono ===== -->
+  <section class="stage" aria-label="Simulación del teléfono">
+    <p class="stage-label"><span class="dot" aria-hidden="true"></span><span id="stageLabel">Android · Material Design 3</span></p>
+
+    <div class="phone" id="phone" data-platform="android">
+      <div class="cam" aria-hidden="true"></div>
+      <div class="screen">
+        <div class="status" aria-hidden="true">
+          <span class="clock">9:41</span>
+          <span class="sicons">
+            <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+            <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 8.8a3.4 3.4 0 0 1 4.8 0Zm-4-4.4L2.3 5.4a8 8 0 0 1 11.4 0L12 7.1a5.6 5.6 0 0 0-8 0ZM.6 3.6-.9 2a10.5 10.5 0 0 1 17.8 0l-1.5 1.6a8.3 8.3 0 0 0-14.8 0Z"/></svg>
+            <svg viewBox="0 0 27 13" class="batt"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="17" height="8" rx="2"/><rect x="24.6" y="4.3" width="1.8" height="4.4" rx=".9" opacity=".5"/></svg>
+          </span>
+        </div>
+
+        <div class="app">
+          <header class="appbar">
+            <div>
+              <p class="kicker">Pulse / Audio Lab</p>
+              <h2 id="viewTitle">Reproduciendo</h2>
+            </div>
+            <button class="ibtn more" type="button" aria-label="Más opciones">
+              <svg class="and-only"><use href="#i-more-v"/></svg>
+              <svg class="ios-only"><use href="#i-more-h"/></svg>
+            </button>
+          </header>
+
+          <div class="views">
+            <section id="view-player" class="view" aria-label="Reproductor">
+              <div class="art" id="art">
+                <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="var(--sky1)"/><stop offset=".55" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky3)"/>
+                    </linearGradient>
+                    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="var(--sun1)"/><stop offset="1" stop-color="var(--sun2)"/>
+                    </linearGradient>
+                    <mask id="cuts"><rect width="200" height="200" fill="#fff"/>
+                      <g fill="#000"><rect x="0" y="104" width="200" height="2.5"/><rect x="0" y="111" width="200" height="3.2"/><rect x="0" y="118" width="200" height="4"/><rect x="0" y="125.5" width="200" height="5"/></g>
+                    </mask>
+                  </defs>
+                  <rect width="200" height="200" fill="url(#sky)"/>
+                  <circle class="glow" cx="100" cy="100" r="62" fill="var(--sun1)" opacity=".18"/>
+                  <circle cx="100" cy="100" r="46" fill="url(#sun)" mask="url(#cuts)"/>
+                  <ellipse cx="100" cy="96" rx="76" ry="22" fill="none" stroke="var(--ring)" stroke-width=".8" opacity=".7" transform="rotate(-14 100 96)"/>
+                  <path d="M0 134 30 112 52 126 78 104 102 124 128 108 152 126 176 110 200 124V140H0Z" fill="var(--hill)"/>
+                  <rect y="138" width="200" height="62" fill="var(--floor)"/>
+                  <g stroke="var(--grid)" stroke-width=".8" opacity=".85">
+                    <path d="M0 146H200M0 156H200M0 170H200M0 190H200"/>
+                    <path d="M100 138V200M84 138 52 200M116 138 148 200M68 138 4 200M132 138 196 200M52 138-44 200M148 138 244 200"/>
+                  </g>
+                </svg>
+                <span class="art-tag">Pulse<br>Sessions</span>
+                <span class="art-num" id="artNum">01</span>
+                <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+
+              <div class="meta">
+                <div>
+                  <h3 id="tTitle">Electric Sunset</h3>
+                  <p id="tSub">Pulse Lab · Synthwave</p>
+                </div>
+                <span class="chip">Demo</span>
+              </div>
+
+              <div class="seek">
+                <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Posición de reproducción" aria-valuetext="0:00 de 0:00">
+                <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+              </div>
+
+              <div class="transport">
+                <!-- TODO 2 (resuelto): botón para reiniciar la pista -->
+                <button class="ibtn side" id="restartBtn" type="button" aria-label="Reiniciar pista" title="Reiniciar pista (R)"><svg><use href="#i-restart"/></svg></button>
+                <button class="ibtn skip" id="prevBtn" type="button" aria-label="Pista anterior"><svg><use href="#i-prev"/></svg></button>
+                <button class="play" id="playBtn" type="button" aria-label="Reproducir"><svg><use href="#i-play" id="playIcon"/></svg></button>
+                <button class="ibtn skip" id="nextBtn" type="button" aria-label="Pista siguiente"><svg><use href="#i-next"/></svg></button>
+                <button class="ibtn side" id="repeatBtn" type="button" aria-label="Repetir pista" aria-pressed="false" title="Repetir pista"><svg><use href="#i-repeat"/></svg></button>
+              </div>
+
+              <div class="vol">
+                <svg aria-hidden="true"><use href="#i-vol"/></svg>
+                <input type="range" id="vol" min="0" max="100" value="60" aria-label="Volumen" aria-valuetext="60%">
+                <span id="volV">60%</span>
+              </div>
+              <p class="loading" id="loading" role="status">Preparando audio…</p>
+            </section>
+
+            <section id="view-library" class="view" aria-label="Biblioteca" hidden>
+              <p class="lib-note">3 pistas originales generadas en el navegador</p>
+              <ul class="lib" id="lib"></ul>
+            </section>
+          </div>
+
+          <nav class="tabbar" aria-label="Navegación principal">
+            <button type="button" class="tab" data-view="player" aria-current="page"><span class="ind"><svg><use href="#i-note"/></svg></span><span>Reproductor</span></button>
+            <button type="button" class="tab" data-view="library"><span class="ind"><svg><use href="#i-list"/></svg></span><span>Biblioteca</span></button>
+          </nav>
+        </div>
+
+        <div class="safe safe-top" aria-hidden="true"><span>Zona superior reservada</span></div>
+        <div class="safe safe-bottom" aria-hidden="true"><span>Zona inferior reservada</span></div>
+        <div class="homebar" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="caption">Simulación web de patrones móviles · No es un emulador nativo</p>
+  </section>
+
+  <!-- ===== Panel de control ===== -->
+  <section class="panel controls" aria-labelledby="labTitle">
+    <p class="eyebrow">Laboratorio interactivo</p>
+    <h2 id="labTitle">Una app, dos experiencias.</h2>
+    <p class="intro">Explora cómo cambia la interfaz sin cambiar la tarea: escuchar música.</p>
+
+    <fieldset class="group">
+      <legend><b>01</b> · Plataforma</legend>
+      <div class="seg" role="radiogroup">
+        <label class="seg-opt"><input type="radio" name="platform" value="android" checked><span><b>Android</b><small>Material Design 3</small></span></label>
+        <label class="seg-opt"><input type="radio" name="platform" value="ios"><span><b>iOS</b><small>Apple HIG</small></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><b>02</b> · Condiciones de uso</legend>
+      <label class="sw"><span>Modo oscuro</span><input type="checkbox" role="switch" data-cond="dark"><i aria-hidden="true"></i></label>
+      <label class="sw"><span>Texto ampliado</span><input type="checkbox" role="switch" data-cond="bigtext"><i aria-hidden="true"></i></label>
+      <label class="sw"><span>Mostrar Safe Areas</span><input type="checkbox" role="switch" data-cond="safe"><i aria-hidden="true"></i></label>
+      <label class="sw"><span>Reducir movimiento</span><input type="checkbox" role="switch" data-cond="reduce"><i aria-hidden="true"></i></label>
+      <label class="sw"><span>Simular notch clásico <small>(iOS)</small></span><input type="checkbox" role="switch" data-cond="notch"><i aria-hidden="true"></i></label>
+    </fieldset>
+
+    <!-- TODO 1 (resuelto): personalizar los colores de Material Design -->
+    <fieldset class="group" id="seedGroup">
+      <legend><b>Color</b> · Material You <small class="only-note">(se aplica en Android)</small></legend>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Color semilla de Material"></div>
+    </fieldset>
+
+    <div class="observe" aria-live="polite">
+      <p class="eyebrow">Observa</p>
+      <p id="observeText"></p>
+    </div>
+
+    <details class="reto" open>
+      <summary><b>03</b> · Tu reto (10–15 min)</summary>
+      <ol id="reto">
+        <li><label><input type="checkbox"><span>Alterna Android e iOS mientras suena una pista.</span></label></li>
+        <li><label><input type="checkbox"><span>Cambia los colores de Android en <code>android.css</code> (TODO 1).</span></label></li>
+        <li><label><input type="checkbox"><span>Añade un botón para reiniciar la pista en <code>index.html</code> y <code>app.js</code> (TODO 2).</span></label></li>
+        <li><label><input type="checkbox"><span>Comprueba teclado, texto ampliado y Safe Areas. Publica el resultado.</span></label></li>
+      </ol>
+      <p class="keys"><kbd>Espacio</kbd> reproducir · <kbd>←</kbd><kbd>→</kbd> ±5 s · <kbd>R</kbd> reiniciar · <kbd>A</kbd>/<kbd>I</kbd> plataforma</p>
+    </details>
+  </section>
+
+  <!-- ===== Qué estás aprendiendo ===== -->
+  <aside class="panel learn" aria-labelledby="learnTitle">
+    <p class="eyebrow">Qué estás aprendiendo</p>
+    <h2 id="learnTitle">Diseña para el contexto.</h2>
+    <ol class="principles">
+      <li><b>Consistencia</b><span>Misma música, controles y estado. Cambia el lenguaje visual.</span></li>
+      <li><b>Ergonomía</b><span>Acciones principales visibles y superficies táctiles amplias.</span></li>
+      <li><b>Accesibilidad</b><span>El texto crece sin perder contenido. Prueba también el teclado.</span></li>
+      <li><b>Safe Areas</b><span>Los controles respetan el espacio del sistema. Activa las guías.</span></li>
+    </ol>
+
+    <table class="cmp" id="cmp">
+      <caption>Comparativa en vivo</caption>
+      <thead><tr><th scope="col"></th><th scope="col" data-p="android">Android</th><th scope="col" data-p="ios">iOS</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tipografía</th><td>Roboto</td><td>SF Pro</td></tr>
+        <tr><th scope="row">Acción principal</th><td>Botón tonal grande</td><td>Glifo sin fondo</td></tr>
+        <tr><th scope="row">Navegación</th><td>Barra con indicador</td><td>Tab bar translúcida</td></tr>
+        <tr><th scope="row">Esquinas portada</th><td>28 px</td><td>12 px</td></tr>
+        <tr><th scope="row">Zona superior</th><td>36 px</td><td id="iosTop">54 px</td></tr>
+        <tr><th scope="row">Zona inferior</th><td>22 px</td><td>34 px</td></tr>
+      </tbody>
+    </table>
+
+    <div class="reflect">
+      <p class="eyebrow">Reflexiona</p>
+      <p>¿Qué cambiarías si el usuario solo pudiera utilizar una mano?</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">Mobile UX Lab · HCI · HTML5 / CSS3 / JavaScript · Audio local original</footer>
+<p class="sr-only" id="announce" aria-live="polite"></p>
+
+<script src="js/app.js"></script>
+</body>
+</html>
